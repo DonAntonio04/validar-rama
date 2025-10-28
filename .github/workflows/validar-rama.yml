@@ -1,0 +1,21 @@
+name: Push Branch Validator
+
+on:
+  push:
+    branches-ignore:
+      - main
+      - master
+
+jobs:
+  validate-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Branch Prefix
+        run: |
+          echo "Validando rama: ${{ github.ref_name }}"
+          if echo "${{ github.ref_name }}" | grep -Eq '^(feature/|bugfix/|hotfix/)' ; then
+            echo "✅ Nombre de rama válido."
+          else
+            echo "❌ Error: El nombre de la rama no cumple con la convención (feature/, bugfix/, hotfix/)."
+            exit 1
+          fi
